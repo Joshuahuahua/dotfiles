@@ -117,15 +117,16 @@ if [ -d "$FNM_PATH" ]; then
   eval "`fnm env`"
 fi
 
-eval "$(fnm env --use-on-cd --shell zsh)"
+eval "$(fnm env --use-on-cd --install-if-missing --shell zsh)"
 
 # pnpm
-# Keep PNPM_HOME on PATH for global package binaries, but append it so
-# Corepack-managed pnpm from the active Node version wins first.
+# Standalone pnpm (not Corepack/npm-global) so it is independent of the active Node version.
+# It self-switches to each repo's packageManager version.
+# PNPM_HOME/bin goes first so it beats any per-Node pnpm shim; PNPM_HOME itself holds global bins.
 export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PATH:$PNPM_HOME" ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH:$PNPM_HOME" ;;
 esac
 # pnpm end
 
