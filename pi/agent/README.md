@@ -57,3 +57,5 @@ The active model decides the mode. Provider `home-ollama` is local mode, anythin
 - `extensions/model-fallback.ts` switches to local qwen when a cloud model returns `429 quota exceeded`.
 - `extensions/set-thinking.ts` lets the model change its own thinking level (cloud mode).
 - `agents/`: `scout` and `worker` inherit the parent model. `local-scout`, `local-worker` and `local-researcher` are pinned to qwen.
+
+Full write-up (reasoning, findings, limitations): [docs/delegation-modes.md](docs/delegation-modes.md)
