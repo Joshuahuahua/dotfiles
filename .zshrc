@@ -196,3 +196,4 @@ ssh() {
   tmux set-option -p -u -t "$TMUX_PANE" @ssh_target
   return $rc
 }
+alias python=python3
