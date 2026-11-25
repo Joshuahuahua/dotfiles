@@ -59,3 +59,12 @@ The active model decides the mode. Provider `home-ollama` is local mode, anythin
 - `agents/`: `scout` and `worker` inherit the parent model. `local-scout`, `local-worker` and `local-researcher` are pinned to qwen.
 
 Full write-up (reasoning, findings, limitations): [docs/delegation-modes.md](docs/delegation-modes.md)
+
+## Cost controls (Copilot credits)
+
+- `settings.json` compacts Sonnet 5, Sonnet 5.5 and Haiku 5.5 at about 150k tokens (`reserveTokens: 850000` on a 1M window). Keyed per model so local qwen is untouched.
+- `models.json` declares a 300s `promptCache` lifetime for those models, which lets pi's `cacheWarming: "idle"` keep the cache alive for up to 30 min between runs.
+- `showCacheMissNotices` is on, so large cache misses are visible.
+- `extensions/model-router.ts` registers `router/copilot-auto`. Pick it with `/model`. Chores (git, small ops) go to Haiku 5.5 when cheaper, everything else stays on Sonnet 5.5. Rules are plain regexes at the top of the file.
+- `extensions/profiles/cloud.md` tells the model to delegate bulky reading to subagents and keep tool output small.
+
