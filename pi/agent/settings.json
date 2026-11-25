@@ -21,6 +21,18 @@
       "home-ollama/qwen3.6:35b-a3b": {
         "reserveTokens": 34000,
         "keepRecentTokens": 8000
+      },
+      "github-copilot/claude-sonnet-5.5": {
+        "reserveTokens": 850000,
+        "keepRecentTokens": 20000
+      },
+      "github-copilot/claude-sonnet-5": {
+        "reserveTokens": 850000,
+        "keepRecentTokens": 20000
+      },
+      "github-copilot/claude-haiku-5.5": {
+        "reserveTokens": 850000,
+        "keepRecentTokens": 20000
       }
     }
   },
@@ -35,5 +47,7 @@
         }
       }
     }
-  }
+  },
+  "showCacheMissNotices": true,
+  "cacheWarming": "idle"
 }

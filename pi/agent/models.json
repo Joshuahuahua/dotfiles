@@ -118,6 +118,25 @@
       "compat": {
         "supportsReasoningEffort": true
       }
+    },
+    "github-copilot": {
+      "modelOverrides": {
+        "claude-sonnet-5.5": {
+          "promptCache": {
+            "short": 300
+          }
+        },
+        "claude-sonnet-5": {
+          "promptCache": {
+            "short": 300
+          }
+        },
+        "claude-haiku-5.5": {
+          "promptCache": {
+            "short": 300
+          }
+        }
+      }
     }
   }
 }
