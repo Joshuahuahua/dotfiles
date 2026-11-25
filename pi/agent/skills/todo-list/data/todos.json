@@ -1,5 +1,5 @@
 {
-  "next_id": 14,
+  "next_id": 15,
   "items": [
     {
       "id": 2,
@@ -177,6 +177,15 @@
           "text": "Commit is local only on branch feature/align-node-pnpm-versions (off master) in /home/josh/development/work/huddler/dochq/workspace1. Msg: 'chore: align node and pnpm version files'. Changes: .nvmrc v16.20.0 -> 18 (matches .node-version), new tracked .node-version (18), package.json packageManager pnpm@8.15.9 (no sha256 hash). Push failed with TF401027 (missing CreateBranch permission); chore/ and feature/ prefixes both rejected."
         }
       ]
+    },
+    {
+      "id": 14,
+      "text": "Build a reusable pi session analysis tool (session logs -> per-turn cost/cache/context breakdown, request categories, HTML+MD report). Reference: conversation 'Copilot credit burn analysis (Nov 2026)' and /tmp/an/analyze.py, /home/josh/credit_burn_analysis_pre_nov7.*",
+      "status": "open",
+      "priority": "med",
+      "created_at": "2026-11-25T06:10:07Z",
+      "updated_at": "2026-11-25T06:10:07Z",
+      "notes": []
     }
   ]
 }
