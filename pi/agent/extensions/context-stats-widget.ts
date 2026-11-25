@@ -76,24 +76,48 @@ async function fetchPremiumQuota(token: string): Promise<CopilotInternalUser> {
 	return (await response.json()) as CopilotInternalUser;
 }
 
-function formatCopilotUsage(data: CopilotInternalUser): string | undefined {
+type Segment = { text: string; color?: "warning" | "error" };
+type CopilotInfo = { used: number; entitlement: number; percent: number; resetDate?: string };
+
+function parseCopilotUsage(data: CopilotInternalUser): CopilotInfo | undefined {
 	const quota = data.quota_snapshots?.premium_interactions;
 	if (!quota || quota.unlimited) return undefined;
 	const used = quota.credits_used ?? Math.max(0, quota.entitlement - quota.remaining);
-	const usedPercent = quota.entitlement > 0 ? Math.round((used / quota.entitlement) * 100) : 0;
-	return `Credits: ${used.toLocaleString()}/${quota.entitlement.toLocaleString()} (${usedPercent}%)`;
+	const percent = quota.entitlement > 0 ? Math.round((used / quota.entitlement) * 100) : 0;
+	return { used, entitlement: quota.entitlement, percent, resetDate: data.quota_reset_date };
+}
+
+function daysUntilReset(resetDate?: string): number {
+	const now = new Date();
+	// Prefer the reset date from the API; otherwise limits reset at the start of next month (UTC).
+	let reset = resetDate ? new Date(resetDate) : undefined;
+	if (!reset || Number.isNaN(reset.getTime()) || reset.getTime() <= now.getTime()) {
+		reset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+	}
+	return Math.max(1, Math.ceil((reset.getTime() - now.getTime()) / 86_400_000));
+}
+
+function copilotSegments(info: CopilotInfo): Segment[] {
+	const color = info.percent >= 90 ? "error" : info.percent >= 75 ? "warning" : undefined;
+	const days = daysUntilReset(info.resetDate);
+	return [
+		{ text: `Credits: ${info.used.toLocaleString()}/${info.entitlement.toLocaleString()} (${info.percent}%)`, color },
+		{ text: `Limit refreshes in ${days} day${days === 1 ? "" : "s"}` },
+	];
 }
 
 class StatsBar implements Component {
-	text = "";
+	segments: Segment[] = [];
 	constructor(private theme: Theme) {}
 	render(width: number): string[] {
-		return [truncateToWidth(this.theme.fg("dim", this.text), width)];
+		const sep = this.theme.fg("dim", " · ");
+		const line = this.segments.map((s) => this.theme.fg(s.color ?? "dim", s.text)).join(sep);
+		return [truncateToWidth(line, width)];
 	}
 	invalidate(): void {}
 }
 
-function computeText(ctx: ExtensionContext, copilotText: string | undefined): string {
+function computeSegments(ctx: ExtensionContext, copilot: CopilotInfo | undefined): Segment[] {
 	const branch = ctx.sessionManager.getBranch();
 	const messageCount = branch.filter((e) => e.type === "message").length;
 
@@ -113,20 +137,20 @@ function computeText(ctx: ExtensionContext, copilotText: string | undefined): st
 			? `${Math.round((used / contextWindow) * 100)}%/${formatTokens(contextWindow)} ctx`
 			: `${formatTokens(used)} ctx`;
 
-	const parts = [`${messageCount} msgs`, ctxStr];
-	if (copilotText) parts.push(copilotText);
-	return parts.join(" · ");
+	const parts: Segment[] = [{ text: `${messageCount} msgs` }, { text: ctxStr }];
+	if (copilot) parts.push(...copilotSegments(copilot));
+	return parts;
 }
 
 export default function (pi: ExtensionAPI) {
 	let bar: StatsBar | undefined;
 	let tuiRef: TUI | undefined;
-	let copilotText: string | undefined;
+	let copilot: CopilotInfo | undefined;
 	let copilotTimer: ReturnType<typeof setInterval> | undefined;
 
 	const render = (ctx: ExtensionContext) => {
 		if (!ctx.hasUI) return;
-		const text = computeText(ctx, copilotText);
+		const segments = computeSegments(ctx, copilot);
 
 		if (!bar) {
 			// Fire-and-forget: open once and never resolve, so it stays pinned
@@ -135,7 +159,7 @@ export default function (pi: ExtensionAPI) {
 				(tui, theme) => {
 					tuiRef = tui;
 					bar = new StatsBar(theme);
-					bar.text = text;
+					bar.segments = segments;
 					return bar;
 				},
 				{
@@ -150,7 +174,7 @@ export default function (pi: ExtensionAPI) {
 			return;
 		}
 
-		bar.text = text;
+		bar.segments = segments;
 		tuiRef?.requestRender();
 	};
 
@@ -158,7 +182,7 @@ export default function (pi: ExtensionAPI) {
 		try {
 			const token = await getGitHubToken(pi);
 			const data = await fetchPremiumQuota(token);
-			copilotText = formatCopilotUsage(data);
+			copilot = parseCopilotUsage(data);
 			render(ctx);
 		} catch (error) {
 			if (options.notifyOnError) {

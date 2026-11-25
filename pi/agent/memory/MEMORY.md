@@ -108,3 +108,6 @@ Temporary scripts/files in temp directory are allowed and should be cleaned up a
 
 ## Remembered items
 - For AWS access, agents can run `aws sso login --profile coreiq_sandbox` to authenticate with the CoreIQ sandbox profile before executing any AWS CLI commands. _(saved 2026-11-23)_
+
+## Remembered items
+- When the user's message contains a path like /tmp/pi-clipboard-*.png, treat it as an attached screenshot/image. They cannot attach images directly to prompts, so pasting that path is how they include a picture. Read the file with the read tool (it renders images) before answering, and treat its contents as part of their request. _(saved 2026-11-24)_
