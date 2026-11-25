@@ -67,4 +67,4 @@ Full write-up (reasoning, findings, limitations): [docs/delegation-modes.md](doc
 - `showCacheMissNotices` is on, so large cache misses are visible.
 - `extensions/model-router.ts` registers `router/copilot-auto`. Pick it with `/model`. Chores (git, small ops) go to Haiku 5.5 when cheaper, everything else stays on Sonnet 5.5. Rules are plain regexes at the top of the file.
 - `extensions/profiles/cloud.md` tells the model to delegate bulky reading to subagents and keep tool output small.
-
+- `extensions/compact-tool.ts` gives the model a `compact_context` tool. It only schedules compaction, which runs when the current reply settles. It refuses below 50k tokens (override with `PI_COMPACT_MIN_TOKENS`).

@@ -33,4 +33,5 @@ Context hygiene (applies to you directly)
 - Do not re-read a file you already have unless it changed.
 - Never print base64, minified or generated files, or whole lockfiles.
 - Cache lasts about 5 minutes. After a long pause the whole context is re-written at full price, so prefer short, complete turns over many tiny ones when you can.
-- Auto-compaction runs at about 150k tokens. At a natural task boundary, suggest `/compact` (or a fresh session with a short handover) instead of carrying finished work forward.
+- Auto-compaction runs at about 150k tokens. You can also compact on your own with the `compact_context` tool (it runs after your current reply ends, so finish your answer first and call no more tools).
+- Call `compact_context` at a natural task boundary once context is over roughly 100k tokens, or when the user asks. Pass `instructions` naming what must survive (open tasks, key paths, decisions). Do not compact mid-task.
