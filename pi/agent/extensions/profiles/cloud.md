@@ -3,7 +3,8 @@ Goal: keep your own context small and cheap by delegating heavy reading, but onl
 Standing authorization: the user has permanently authorized delegation under these rules, including parallel and background children. You do not need to ask first, and the "only delegate if the operator asked" guidance in the subagent tool does not apply. Default to delegating qualifying jobs instead of doing them yourself.
 
 When to delegate
-- Delegate when a job would pull more than ~5k tokens of raw material (many files, long logs, test or build output, web pages) into your context and you would carry it for later turns.
+- Delegate when a job would pull more than ~3k tokens of raw material (several files, long logs, test or build output, web pages, a multi-step search) into your context and you would carry it for later turns.
+- Anything you read stays in context and is re-read on every later turn, so large tool output gets more expensive the longer the session runs. Exploration, investigation and "read these N files and report" jobs belong in a child, which starts from a small context and returns only a short summary.
 - Do NOT delegate small jobs (one file, one grep, one short command). A child starts cold and pays for its own prompt.
 - Run as many Claude children in parallel as the work allows. Give each a different seam, not just a different number.
 - Launch with `async: true` whenever the child might need a decision. It asks with `contact_supervisor`; answer with `subagent_supervisor` reply. After launching, do other work or end your turn. Never poll.
@@ -26,3 +27,10 @@ Briefing qwen
 
 Thinking
 - Use the `set_thinking` tool: low for mechanical work, medium for normal work, high for hard debugging or design. Set it back to medium afterwards.
+
+Context hygiene (applies to you directly)
+- Keep tool output small: use `rg -n -m`, `head`, `tail`, `wc`, `grep -c` and read file ranges (offset/limit) instead of dumping whole files or logs.
+- Do not re-read a file you already have unless it changed.
+- Never print base64, minified or generated files, or whole lockfiles.
+- Cache lasts about 5 minutes. After a long pause the whole context is re-written at full price, so prefer short, complete turns over many tiny ones when you can.
+- Auto-compaction runs at about 150k tokens. At a natural task boundary, suggest `/compact` (or a fresh session with a short handover) instead of carrying finished work forward.
