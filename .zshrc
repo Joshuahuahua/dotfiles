@@ -6,6 +6,9 @@ export ZSH="$HOME/.oh-my-zsh"
 
 export PATH=$PATH:$HOME/.local/share/bob/nvim-bin
 
+# Machine-local secrets (e.g. BEEPER_ACCESS_TOKEN). Not tracked in dotfiles.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -94,7 +97,16 @@ alias img="chafa"
 alias size="stat -c %s"
 alias teams="/home/josh/development/clones/teams-tui-go/teams-tui-go"
 alias m365tui="/usr/local/bin/m365"
-alias ollamaswitch="~/.ollama-models-switch"
+# Ollama runs as a user service (default models: ~/.ollama/models).
+# For an external drive: OLLAMA_MODELS=/path/to/models ollama-serve
+# Stops the service, serves in the foreground with your env, restarts the service on Ctrl-C.
+ollama-serve() {
+  systemctl --user stop ollama
+  trap 'systemctl --user start ollama; trap - INT' INT
+  ollama serve
+  systemctl --user start ollama
+  trap - INT
+}
 dprint() { ( cd /home/josh/development/personal/devopsPrinter && pnpm dev -- "$@" ) }
 
 # Universal clipboard alias (for piping)
@@ -199,3 +211,9 @@ ssh() {
   return $rc
 }
 alias python=python3
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+alias beepertui="bun run $HOME/development/clones/beeptui/apps/cli/src/cli/index.ts"
