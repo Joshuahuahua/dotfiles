@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.6.1",
   "theme": "dark",
   "defaultProvider": "github-copilot",
   "defaultModel": "claude-sonnet-5.5",
@@ -48,6 +48,11 @@
       }
     }
   },
-  "showCacheMissNotices": true,
-  "cacheWarming": "idle"
+  "cacheWarming": "idle",
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }
