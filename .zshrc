@@ -131,7 +131,7 @@ if [ -d "$FNM_PATH" ]; then
   eval "`fnm env`"
 fi
 
-eval "$(fnm env --use-on-cd --install-if-missing --shell zsh)"
+eval "$(fnm env --use-on-cd --shell zsh)"
 
 # pnpm
 # Standalone pnpm (not Corepack/npm-global) so it is independent of the active Node version.
