@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Pick a Ghostty theme with fzf. Moving through the list previews it live in this terminal.
+# Enter writes `theme = <name>` to the ghostty config and reloads Ghostty (SIGUSR2).
+# Esc cancels and restores the current colors.
+set -Eeuo pipefail
+
+THEMES_DIR="/usr/share/ghostty/themes"
+CONFIG="$(readlink -f "${GHOSTTY_CONFIG:-$HOME/.config/ghostty/config}")"
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+
+# Push a theme's colors to the current terminal via OSC sequences (temporary, preview only).
+osc_preview() {
+  local file="$THEMES_DIR/$1" key val
+  [[ -f "$file" ]] || return 0
+  {
+    while IFS= read -r line; do
+      key="${line%%=*}"; key="${key// /}"
+      val="${line#*=}"; val="${val# }"
+      case "$key" in
+        palette) printf '\e]4;%s;%s\e\\' "${val%%=*}" "${val#*=}" ;;
+        background) printf '\e]11;%s\e\\' "$val" ;;
+        foreground) printf '\e]10;%s\e\\' "$val" ;;
+        cursor-color) printf '\e]12;%s\e\\' "$val" ;;
+      esac
+    done < "$file"
+  } > /dev/tty
+}
+
+osc_reset() {
+  printf '\e]104\e\\\e]110\e\\\e]111\e\\\e]112\e\\' > /dev/tty
+}
+
+if [[ "${1:-}" == "--osc" ]]; then
+  osc_preview "$2"
+  exit 0
+fi
+
+command -v fzf >/dev/null || { echo "fzf is required" >&2; exit 1; }
+[[ -d "$THEMES_DIR" ]] || { echo "Themes dir not found: $THEMES_DIR" >&2; exit 1; }
+
+trap osc_reset EXIT
+
+choice="$(ls "$THEMES_DIR" | fzf --prompt='ghostty theme> ' \
+  --height=100% --layout=reverse --no-preview \
+  --bind "focus:execute-silent($SELF --osc {})")" || exit 0
+[[ -n "$choice" ]] || exit 0
+
+osc_reset
+trap - EXIT
+
+if grep -qE '^theme *=' "$CONFIG"; then
+  sed -i -E "s|^theme *=.*|theme = $choice|" "$CONFIG"
+else
+  sed -i "1i theme = $choice" "$CONFIG"
+fi
+echo "Set theme = $choice in $CONFIG"
+
+if pkill -USR2 -x ghostty 2>/dev/null; then
+  echo "Reloaded Ghostty."
+else
+  echo "Ghostty not running; will apply on next launch."
+fi

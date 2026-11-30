@@ -278,6 +278,7 @@ main() {
   symlink_path "$REPO_ROOT/mint/.tmux.conf" "$HOME/.tmux.conf"
   symlink_path "$REPO_ROOT/nvim" "$HOME/.config/nvim"
   symlink_path "$REPO_ROOT/ghostty/config" "$HOME/.config/ghostty/config"
+  symlink_path "$REPO_ROOT/ghostty/ghost-theme" "$HOME/.local/bin/ghost-theme"
   symlink_path "$REPO_ROOT/lazygit.yml" "$HOME/.config/lazygit/config.yml"
 
   log "Symlinking Pi managed files"

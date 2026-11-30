@@ -54,6 +54,7 @@ The Mint setup is intended to symlink:
 - `~/.zshrc` -> `mint/.zshrc`
 - `~/.tmux.conf` -> `mint/.tmux.conf`
 - `~/.config/ghostty/config` -> `ghostty/config`
+- `~/.local/bin/ghost-theme` -> `ghostty/ghost-theme` (fzf Ghostty theme picker with live preview)
 - `~/.config/nvim` -> `nvim/`
 - `~/.config/lazygit/config.yml` -> `lazygit.yml`
 - `~/.pi/agent/AGENTS.md` -> `pi/agent/AGENTS.md`
