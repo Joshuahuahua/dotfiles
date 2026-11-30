@@ -1,0 +1,10 @@
+# Ghostty config (shared). Mint symlinks this to ~/.config/ghostty/config.
+theme = TokyoNight Storm
+font-family = DejaVu Sans Mono
+font-size = 16
+maximize = true
+command = /usr/bin/zsh
+
+# TokyoNight extra indexed colors (carried over from the alacritty config)
+palette = 16=#ff9e64
+palette = 17=#db4b4b
