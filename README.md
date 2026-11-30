@@ -8,7 +8,8 @@ Shared/base config lives at the repo root:
 
 - `.zshrc`
 - `.tmux.conf`
-- `alacritty/alacritty.toml`
+- `ghostty/config`
+- `alacritty/alacritty.toml` (kept for reference, no longer installed or symlinked)
 - `nvim/`
 - `lazygit.yml`
 - `pi/agent/` (managed subset of `~/.pi/agent/`)
@@ -32,6 +33,7 @@ Mint uses wrapper files in `mint/` that point back to the shared root config.
 - `mint/alacritty.toml`
   - imports `../alacritty/alacritty.toml`
   - adds Mint-specific shell settings
+  - no longer installed or symlinked (Ghostty replaced Alacritty)
 
 Neovim is currently shared directly via the root `nvim/` directory rather than using a Mint-specific wrapper.
 
@@ -51,7 +53,7 @@ The Mint setup is intended to symlink:
 
 - `~/.zshrc` -> `mint/.zshrc`
 - `~/.tmux.conf` -> `mint/.tmux.conf`
-- `~/.config/alacritty/alacritty.toml` -> `mint/alacritty.toml`
+- `~/.config/ghostty/config` -> `ghostty/config`
 - `~/.config/nvim` -> `nvim/`
 - `~/.config/lazygit/config.yml` -> `lazygit.yml`
 - `~/.pi/agent/AGENTS.md` -> `pi/agent/AGENTS.md`

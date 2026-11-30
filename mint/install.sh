@@ -187,6 +187,39 @@ ensure_fd_alias() {
   fi
 }
 
+install_ghostty() {
+  if command -v ghostty >/dev/null 2>&1; then
+    log "ghostty already installed"
+    return
+  fi
+
+  # Not in Ubuntu's repos before 26.04, so use the community .deb (mkasberg/ghostty-ubuntu).
+  local ubuntu_version
+  case "$(. /etc/os-release && echo "${UBUNTU_CODENAME:-}")" in
+    noble) ubuntu_version="24.04" ;;
+    jammy) ubuntu_version="22.04" ;;
+    *)
+      warn "No known ghostty .deb for this Ubuntu base; skipping"
+      return
+      ;;
+  esac
+
+  log "Installing ghostty"
+  local url tmpdir
+  # Newest releases may drop older Ubuntu versions, so take the latest one that has a matching asset.
+  url="$(curl -fsSL "https://api.github.com/repos/mkasberg/ghostty-ubuntu/releases?per_page=30" \
+    | grep -Po "\"browser_download_url\": \"\K[^\"]+_amd64_${ubuntu_version}\.deb" | head -n1 || true)"
+  if [[ -z "$url" ]]; then
+    warn "Could not find a ghostty .deb for Ubuntu ${ubuntu_version}"
+    return
+  fi
+
+  tmpdir="$(mktemp -d)"
+  curl -fsSL "$url" -o "$tmpdir/ghostty.deb"
+  sudo apt install -y "$tmpdir/ghostty.deb"
+  rm -rf "$tmpdir"
+}
+
 install_paq() {
   local paq_dir="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/pack/paqs/start/paq-nvim"
   if [[ -d "$paq_dir" ]]; then
@@ -225,7 +258,7 @@ main() {
     python3-venv
 
   log "Installing optional apt packages when available"
-  apt_install_if_available alacritty zoxide
+  apt_install_if_available zoxide
 
   install_oh_my_zsh
   install_starship
@@ -233,6 +266,7 @@ main() {
   install_fnm_and_node
   install_lazygit
   install_eza
+  install_ghostty
   ensure_fd_alias
 
   log "Installing Python CLI helpers"
@@ -243,7 +277,7 @@ main() {
   symlink_path "$REPO_ROOT/mint/.zshrc" "$HOME/.zshrc"
   symlink_path "$REPO_ROOT/mint/.tmux.conf" "$HOME/.tmux.conf"
   symlink_path "$REPO_ROOT/nvim" "$HOME/.config/nvim"
-  symlink_path "$REPO_ROOT/mint/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+  symlink_path "$REPO_ROOT/ghostty/config" "$HOME/.config/ghostty/config"
   symlink_path "$REPO_ROOT/lazygit.yml" "$HOME/.config/lazygit/config.yml"
 
   log "Symlinking Pi managed files"
