@@ -185,7 +185,7 @@ export NVM_DIR="$HOME/.nvm"
 # load-nvmrc
 
 
-export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 
 # Record the ssh target on the tmux pane so new splits can reconnect (see tmux/ssh-split.sh).
 # Strips port forwards and remote commands so the stored target is just a plain connection.
