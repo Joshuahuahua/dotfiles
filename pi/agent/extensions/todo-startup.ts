@@ -29,7 +29,7 @@ type TodoData = {
 const TODO_FILE = path.join(process.env.HOME || "", ".pi", "agent", "skills", "todo-list", "data", "todos.json");
 const WIDGET_ID = "todo-startup";
 const STATUS_ID = "todo-startup";
-const MAX_ITEMS = 8;
+const MAX_ITEMS = 5;
 
 function readOpenTodos(): TodoItem[] {
 	try {

@@ -180,12 +180,17 @@
     },
     {
       "id": 14,
-      "text": "Build a reusable pi session analysis tool (session logs -> per-turn cost/cache/context breakdown, request categories, HTML+MD report). Reference: conversation 'Copilot credit burn analysis (Nov 2026)' and /tmp/an/analyze.py, /home/josh/credit_burn_analysis_pre_nov7.*",
+      "text": "Build reusable pi session analysis tool",
       "status": "open",
       "priority": "med",
       "created_at": "2026-11-25T06:10:07Z",
       "updated_at": "2026-11-25T06:10:07Z",
-      "notes": []
+      "notes": [
+        {
+          "at": "2026-11-25T06:10:07Z",
+          "text": "Reference: conversation 'Copilot credit burn analysis (Nov 2026)', /tmp/an/analyze.py, /home/josh/credit_burn_analysis_pre_nov7.*. Goal: session logs -> per-turn cost/cache/context breakdown, request categories, HTML+MD report."
+        }
+      ]
     }
   ]
 }
