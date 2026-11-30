@@ -1,6 +1,6 @@
 # Ghostty config (shared). Mint symlinks this to ~/.config/ghostty/config.
 # Deliberately not TokyoNight, so the terminal is visually distinct from nvim and other TUIs.
-theme = Challenger Deep
+theme = 3024 Night
 font-family = DejaVu Sans Mono
 font-size = 16
 maximize = true
