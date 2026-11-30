@@ -17,6 +17,7 @@ Shared/base config lives at the repo root:
 OS-specific entrypoints live in per-OS folders:
 
 - `mint/`
+- `wsl/`
 - `windows/`
 
 ## Mint structure
@@ -89,6 +90,20 @@ The script is intended to:
 - install tools like `starship`, `zoxide`, `fnm`, Node LTS, `pnpm`, `lazygit`, and `eza`
 - create the symlinks listed above
 - install `paq-nvim`
+
+## WSL
+
+On WSL, run `./wsl/install.sh` to link the platform-specific entrypoints.
+This only sets up shell and Neovim symlinks; it does not install dependencies.
+Existing non-symlink files or directories are left untouched and cause the script to stop.
+
+- `~/.zshrc` -> `wsl/.zshrc`, which sources the shared root `.zshrc`.
+- `~/.config/nvim` -> `wsl/nvim/`, which loads the shared Neovim config.
+- The Python provider at `~/.venvs/nvim/bin/python` is configured only by the WSL wrapper.
+- WSL shell settings, including the Windows library path, live in `wsl/.zshrc`.
+- Credentials stay outside the repo in `~/.zshrc.local`, loaded by the shared shell config.
+
+Mint continues to use `mint/.zshrc` and the shared `nvim/` directory directly.
 
 ## Windows
 
