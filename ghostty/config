@@ -1,30 +1,7 @@
 # Ghostty config (shared). Mint symlinks this to ~/.config/ghostty/config.
-# Colors match Alacritty's built-in default (near-black), deliberately not TokyoNight,
-# so the terminal is visually distinct from nvim and other TUIs.
+# Deliberately not TokyoNight, so the terminal is visually distinct from nvim and other TUIs.
+theme = Challenger Deep
 font-family = DejaVu Sans Mono
 font-size = 16
 maximize = true
 command = /usr/bin/zsh
-
-background = 181818
-foreground = d8d8d8
-cursor-color = d8d8d8
-selection-background = 303030
-selection-foreground = d8d8d8
-
-palette = 0=#181818
-palette = 1=#ac4242
-palette = 2=#90a959
-palette = 3=#f4bf75
-palette = 4=#6a9fb5
-palette = 5=#aa759f
-palette = 6=#75b5aa
-palette = 7=#d8d8d8
-palette = 8=#6b6b6b
-palette = 9=#c55555
-palette = 10=#aac474
-palette = 11=#feca88
-palette = 12=#82b8c8
-palette = 13=#c28cb8
-palette = 14=#93d3c3
-palette = 15=#f8f8f8
