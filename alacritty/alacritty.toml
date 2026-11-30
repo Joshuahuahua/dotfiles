@@ -1,5 +1,5 @@
 import = [
-  "tokyonight_storm.toml"
+  "~/development/clones/dotfiles/alacritty/tokyonight_storm.toml"
 ]
 
 [font]

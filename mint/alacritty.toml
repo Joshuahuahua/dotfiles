@@ -1,5 +1,5 @@
 import = [
-  "../alacritty/alacritty.toml"
+  "~/development/clones/dotfiles/alacritty/alacritty.toml"
 ]
 
 [shell]
