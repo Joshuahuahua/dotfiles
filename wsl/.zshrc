@@ -20,5 +20,6 @@ elif command -v clip.exe &> /dev/null; then
 fi
 
 # WSL-specific zsh config.
+alias beepertui='bun run "$HOME/clones/beeptui/apps/cli/src/cli/index.ts"'
 export OLLAMA_HOST=http://100.117.7.0:11434
 export PATH="/usr/lib/wsl/lib:$PATH"
