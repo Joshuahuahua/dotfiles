@@ -12,7 +12,14 @@ require("conform").setup({
     scss = { "prettier" },
     css = { "prettier" },
     yaml = { "prettier" },
-    python = { "isort", "black" },
+    python = { "isort", "ruff_format" },
     bicep = { "bicep" },
+  },
+
+  formatters = {
+    -- Black is fixed at 4 spaces, ruff format lets us use 2.
+    ruff_format = {
+      prepend_args = { "--config", "indent-width=2" },
+    },
   },
 })
