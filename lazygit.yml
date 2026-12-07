@@ -1,2 +1,13 @@
 os:
   editPreset: 'nvim'
+
+customCommands:
+  - key: 'X'
+    context: 'localBranches'
+    description: 'Fetch and hard reset to upstream (after force-push)'
+    command: 'git fetch && git reset --hard @{u}'
+    loadingText: 'Resetting to upstream...'
+    prompts:
+      - type: 'confirm'
+        title: 'Hard reset to upstream?'
+        body: 'This discards local commits and uncommitted changes.'
