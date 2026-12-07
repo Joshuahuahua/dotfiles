@@ -1,6 +1,11 @@
 os:
   editPreset: 'nvim'
 
+keybinding:
+  commits:
+    moveDownCommit: 'J' # '<s-down>'
+    moveUpCommit: 'K' # '<s-up>'
+
 customCommands:
   - key: 'X'
     context: 'localBranches'
