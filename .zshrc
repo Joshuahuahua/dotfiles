@@ -234,3 +234,7 @@ cleanup() {
   after=$(df -B1 --output=used / | tail -1)
   echo "Before: $(numfmt --to=iec $before) | After: $(numfmt --to=iec $after) | Freed: $(numfmt --to=iec $((before-after)))"
 }
+
+# Default editor (yazi and others use this)
+export EDITOR=nvim
+export VISUAL=nvim
