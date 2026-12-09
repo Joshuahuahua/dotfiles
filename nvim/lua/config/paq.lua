@@ -39,6 +39,7 @@ require("paq")({
   "aserowy/tmux.nvim",
   "mbbill/undotree",
   "stevearc/conform.nvim",
+  "mikavilpas/yazi.nvim", -- Yazi file explorer
 
   -- Misc
   "akinsho/toggleterm.nvim",

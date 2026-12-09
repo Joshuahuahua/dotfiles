@@ -31,7 +31,8 @@ set("n", "N", "Nzzzv")
 set("n", "<C-f>", function() telescope.live_grep({ prompt_prefix = "🔍" }) end)
 set("n", "<leader>b", telescope.buffers)
 set("n", "<leader>w", telescope.diagnostics)
-set("n", "<leader>e", "<cmd>Ex<CR>")
+set("n", "<leader>e", "<cmd>Yazi<CR>") -- yazi at current file
+set("n", "<leader>E", "<cmd>Yazi cwd<CR>") -- yazi at cwd
 set("n", "<leader>u", "<cmd>UndotreeToggle<CR><cmd>UndotreeFocus<CR>")
 
 -- LSP
