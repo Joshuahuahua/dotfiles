@@ -97,6 +97,7 @@ alias img="chafa"
 alias size="stat -c %s"
 alias teams="/home/josh/development/clones/teams-tui-go/teams-tui-go"
 alias m365tui="/usr/local/bin/m365"
+alias reload="source ~/.zshrc"
 # Ollama runs as a user service (default models: ~/.ollama/models).
 # For an external drive: OLLAMA_MODELS=/path/to/models ollama-serve
 # Stops the service, serves in the foreground with your env, restarts the service on Ctrl-C.
