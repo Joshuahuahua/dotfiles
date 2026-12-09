@@ -220,6 +220,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 alias beepertui="bun run $HOME/development/clones/beeptui/apps/cli/src/cli/index.ts"
 
 # Free disk space: docker, pnpm, caches, flatpak, apt, journal (shows before/after/freed)
+unalias cleanup 2>/dev/null
 cleanup() {
   local before after
   before=$(df -B1 --output=used / | tail -1)
