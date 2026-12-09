@@ -106,6 +106,8 @@ install_zoxide() {
 }
 
 install_fnm_and_node() {
+  export PATH="$HOME/.local/share/fnm:$PATH"
+
   if ! command -v fnm >/dev/null 2>&1; then
     log "Installing fnm"
     curl -fsSL https://fnm.vercel.app/install | bash -s -- --install-dir "$HOME/.local/share/fnm" --skip-shell
@@ -113,17 +115,25 @@ install_fnm_and_node() {
     log "fnm already installed"
   fi
 
-  export PATH="$HOME/.local/share/fnm:$PATH"
   eval "$(fnm env --shell bash)"
 
-  log "Installing latest LTS Node.js via fnm"
-  fnm install --lts
-  fnm use lts-latest
-  fnm default lts-latest
+  if [[ -z "$(fnm list 2>/dev/null | grep -E 'v[0-9]' || true)" ]]; then
+    log "Installing latest LTS Node.js via fnm"
+    fnm install --lts
+    fnm use lts-latest
+    fnm default lts-latest
+  else
+    log "Node already installed via fnm"
+    command -v node >/dev/null 2>&1 || { fnm use lts-latest 2>/dev/null || fnm use default; }
+  fi
 
-  log "Enabling Corepack and activating pnpm"
-  corepack enable
-  corepack prepare pnpm@latest --activate
+  if command -v pnpm >/dev/null 2>&1; then
+    log "pnpm already available"
+  else
+    log "Enabling Corepack and activating pnpm"
+    corepack enable
+    corepack prepare pnpm@latest --activate
+  fi
 }
 
 install_lazygit() {
@@ -265,11 +275,7 @@ set_default_shell() {
 main() {
   require_repo
 
-  log "Updating apt package lists"
-  sudo apt update
-
-  log "Installing base packages"
-  apt_install \
+  local base_packages=(
     curl \
     git \
     zsh \
@@ -287,9 +293,22 @@ main() {
     pipx \
     python3-pip \
     python3-venv
+  )
+  local missing=() pkg
+  for pkg in "${base_packages[@]}"; do
+    dpkg -s "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
+  done
+
+  if ((${#missing[@]})); then
+    log "Installing base packages: ${missing[*]}"
+    sudo apt update
+    apt_install "${missing[@]}"
+  else
+    log "All base apt packages already installed"
+  fi
 
   log "Installing optional apt packages when available"
-  apt_install_if_available zoxide
+  command -v zoxide >/dev/null 2>&1 || apt_install_if_available zoxide
 
   install_oh_my_zsh
   install_starship
@@ -302,8 +321,14 @@ main() {
   ensure_fd_alias
 
   log "Installing Python CLI helpers"
-  pipx install black || true
-  pipx install isort || true
+  local tool
+  for tool in black isort; do
+    if pipx list --short 2>/dev/null | grep -q "^${tool} "; then
+      log "$tool already installed"
+    else
+      pipx install "$tool" || true
+    fi
+  done
 
   log "Symlinking dotfiles"
   symlink_path "$REPO_ROOT/mint/.zshrc" "$HOME/.zshrc"
