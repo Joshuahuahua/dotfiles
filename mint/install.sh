@@ -230,6 +230,40 @@ install_ghostty() {
   rm -rf "$tmpdir"
 }
 
+install_bob_and_neovim() {
+  export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.local/share/bob/nvim-bin:$PATH"
+
+  if command -v bob >/dev/null 2>&1; then
+    log "bob already installed"
+  else
+    log "Installing bob (neovim version manager)"
+    local arch tmpdir
+    case "$(uname -m)" in
+      x86_64) arch="x86_64" ;;
+      aarch64|arm64) arch="aarch64" ;;
+      *)
+        warn "Unsupported architecture for bob auto-install: $(uname -m)"
+        return
+        ;;
+    esac
+    tmpdir="$(mktemp -d)"
+    curl -fsSL "https://github.com/MordechaiHadad/bob/releases/latest/download/bob-linux-${arch}.zip" \
+      -o "$tmpdir/bob.zip"
+    unzip -q "$tmpdir/bob.zip" -d "$tmpdir"
+    mkdir -p "$HOME/.local/bin"
+    install "$(find "$tmpdir" -type f -name bob | head -n1)" "$HOME/.local/bin/bob"
+    rm -rf "$tmpdir"
+  fi
+
+  if command -v nvim >/dev/null 2>&1; then
+    log "nvim already installed ($(nvim --version | head -n1))"
+  else
+    log "Installing neovim stable via bob"
+    bob install stable
+    bob use stable
+  fi
+}
+
 install_paq() {
   local paq_dir="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/pack/paqs/start/paq-nvim"
   if [[ -d "$paq_dir" ]]; then
@@ -280,7 +314,6 @@ main() {
     git \
     zsh \
     tmux \
-    neovim \
     ripgrep \
     fd-find \
     fzf \
@@ -315,6 +348,7 @@ main() {
   install_zoxide
   install_fnm_and_node
   install_pi
+  install_bob_and_neovim
   install_lazygit
   install_eza
   install_ghostty
