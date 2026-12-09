@@ -111,3 +111,12 @@ Temporary scripts/files in temp directory are allowed and should be cleaned up a
 
 ## Remembered items
 - When the user's message contains a path like /tmp/pi-clipboard-*.png, treat it as an attached screenshot/image. They cannot attach images directly to prompts, so pasting that path is how they include a picture. Read the file with the read tool (it renders images) before answering, and treat its contents as part of their request. _(saved 2026-11-24)_
+
+## Remembered items
+- NEVER send real X11/desktop keyboard or mouse input (xdotool key/type/windowactivate/windowfocus, etc.) or steal focus from the user's windows - it interrupts their work. Only drive apps via inputs that cannot touch the user's desktop: tmux send-keys to a detached session, a pty, or in-process test harnesses (e.g. OpenTUI testRender/mockInput). Do not launch GUI windows on the user's display to test things. _(saved 2026-12-02)_
+
+## Remembered items
+- NEVER use pkill/killall/kill by process name (e.g. pkill -x ghostty) - it can kill the user's own terminals/apps. Only kill a specific PID that I launched and recorded myself (e.g. $! from my own background command), and never launch GUI apps that share a process with the user's (Ghostty/GTK apps are single-instance). _(saved 2026-12-02)_
+
+## Remembered items
+- Added a zsh alias `cleanup` (in dotfiles .zshrc) that frees disk space: docker system prune -af --volumes, pnpm store prune, removes ~/.cache/spotatui, ~/.cache/pnpm, ~/.npm/_cacache, flatpak uninstall --unused, apt clean, journalctl vacuum to 50M. Not yet run as of 2026-11-24 disk analysis (disk was 99% full). Bigger manual wins: old fnm Node versions, .terraform dirs, node_modules, Steam games, Zen profile. _(saved 2026-12-09)_

@@ -218,5 +218,17 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 alias beepertui="bun run $HOME/development/clones/beeptui/apps/cli/src/cli/index.ts"
 
-# Free disk space: docker, pnpm, caches, flatpak, apt, journal
-alias cleanup='docker system prune -af --volumes; pnpm store prune; rm -rf ~/.cache/spotatui ~/.cache/pnpm ~/.npm/_cacache; flatpak uninstall --unused -y; sudo apt clean; sudo journalctl --vacuum-size=50M'
+# Free disk space: docker, pnpm, caches, flatpak, apt, journal (shows before/after/freed)
+cleanup() {
+  local before after
+  before=$(df -B1 --output=used / | tail -1)
+  echo "Before: $(numfmt --to=iec $before) used"
+  docker system prune -af --volumes
+  pnpm store prune
+  rm -rf ~/.cache/spotatui ~/.cache/pnpm ~/.npm/_cacache
+  flatpak uninstall --unused -y
+  sudo apt clean
+  sudo journalctl --vacuum-size=50M
+  after=$(df -B1 --output=used / | tail -1)
+  echo "Before: $(numfmt --to=iec $before) | After: $(numfmt --to=iec $after) | Freed: $(numfmt --to=iec $((before-after)))"
+}
