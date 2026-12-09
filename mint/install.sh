@@ -231,6 +231,37 @@ install_paq() {
   git clone https://github.com/savq/paq-nvim.git "$paq_dir"
 }
 
+install_pi() {
+  if command -v pi >/dev/null 2>&1; then
+    log "pi already installed"
+    return
+  fi
+
+  # Installs into the active fnm Node version's global npm dir, so fnm must be set up first.
+  log "Installing pi"
+  curl -fsSL https://pi.dev/install.sh | sh
+}
+
+install_nvim_plugins() {
+  log "Installing Neovim plugins via paq (headless)"
+  timeout 300 nvim --headless \
+    +'autocmd User PaqDoneInstall quitall' \
+    +PaqInstall || warn "Headless PaqInstall failed or timed out; run :PaqInstall manually"
+  echo
+}
+
+set_default_shell() {
+  local zsh_path
+  zsh_path="$(command -v zsh)"
+  if [[ "${SHELL:-}" == "$zsh_path" ]]; then
+    log "zsh already the default shell"
+    return
+  fi
+
+  log "Setting zsh as the default shell"
+  chsh -s "$zsh_path" || warn "chsh failed; run: chsh -s $zsh_path"
+}
+
 main() {
   require_repo
 
@@ -264,6 +295,7 @@ main() {
   install_starship
   install_zoxide
   install_fnm_and_node
+  install_pi
   install_lazygit
   install_eza
   install_ghostty
@@ -302,13 +334,14 @@ main() {
   symlink_path "$REPO_ROOT/pi/agent/memory/MEMORY.local.md" "$HOME/.pi/agent/memory/MEMORY.local.md"
 
   install_paq
+  install_nvim_plugins
+  set_default_shell
 
   log "Setup complete"
   printf '\nNotes:\n'
   printf '  - Mint entrypoint configs live in mint/ and source shared root configs where needed.\n'
   printf '  - Pi auth.json and session logs are intentionally left local and are not symlinked from the repo.\n'
-  printf '  - If you want zsh as your default shell, run: chsh -s "$(command -v zsh)"\n'
-  printf '  - You may want to open Neovim and run :PaqInstall or :PaqSync after first bootstrapping.\n'
+  printf '  - zsh is set as the default shell; log out and back in for it to take effect.\n'
 }
 
 main "$@"
