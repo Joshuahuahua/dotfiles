@@ -1,12 +1,13 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "theme": "dark",
   "defaultProvider": "github-copilot",
   "defaultModel": "claude-sonnet-5.5",
   "defaultThinkingLevel": "medium",
   "packages": [
     "npm:pi-web-access",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "npm:@xynogen/pix-sudo"
   ],
   "deviceId": "6c0d1b97-139c-4af4-b5c5-ff919fd70f2f",
   "httpIdleTimeoutMs": 0,
