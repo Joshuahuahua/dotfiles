@@ -1,7 +1,7 @@
 import { execFile, spawn } from "node:child_process";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const SOUND = "/usr/share/sounds/freedesktop/stereo/complete.oga";
+const SOUND = "/usr/share/sounds/freedesktop/stereo/service-login.oga";
 
 /**
  * Plays a chime when the top-level agent finishes a response and you are not looking at its tmux pane.
